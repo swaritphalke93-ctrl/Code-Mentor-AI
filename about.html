@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#cfdbe6">
+  <title>About CodeMentor AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=JetBrains+Mono:wght@400;600&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="demo.css">
+  <link rel="stylesheet" href="enhance.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/demo"><span aria-hidden="true">✓</span><span>CodeMentor AI</span></a>
+    <a class="btn primary" href="/demo">Back to the desk</a>
+  </header>
+  <main class="sheet about">
+    <section>
+      <p class="mode-badge">Beginner learning demo</p>
+      <h1>Learning to code should not mean being stuck alone.</h1>
+      <p>CodeMentor AI is a learning and debugging companion for beginners working with C, Python, and Java.</p>
+      <p><a class="btn primary" href="/demo#detective">Check my code</a></p>
+    </section>
+    <section>
+      <h2>The problem</h2>
+      <p>Beginners meet errors they cannot read, code they cannot follow, and help scattered across many websites.</p>
+    </section>
+    <section>
+      <h2>What you can do here</h2>
+      <ul>
+        <li>Find common mistakes and compare a suggested fix.</li>
+        <li>Read code explained line by line.</li>
+        <li>Ask the mentor a question.</li>
+        <li>Practise and track your accuracy.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>What is honest to say today</h2>
+      <p>Error checks and explanations use fixed rules in the browser. The output simulator understands a small set of print statements. Progress stays in this browser.</p>
+      <p>Demo mentor replies are sample answers. The app does not compile or execute code submitted by students.</p>
+    </section>
+    <section>
+      <h2>What could come next</h2>
+      <p>A secure code runner, accounts, more questions, and lessons that adapt to each learner.</p>
+      <div class="row"><a class="btn primary" href="/demo#desk">Return to CodeMentor AI</a></div>
+    </section>
+  </main>
+  <script>
+    try { if (JSON.parse(localStorage.getItem("cm_dark"))) document.documentElement.dataset.theme = "dark"; } catch (_) {}
+  </script>
+  <script src="enhance.js"></script>
+</body>
+</html>

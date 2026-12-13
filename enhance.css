@@ -1,0 +1,55 @@
+/* Optional motion layer for demo.html. Core layout works without this file. */
+.progress-pen {
+  position: fixed; inset: 0 auto auto 0; height: 4px; width: 100%;
+  background: var(--red); transform: scaleX(0); transform-origin: left;
+  z-index: 30; pointer-events: none;
+}
+.pen-cursor {
+  position: fixed; width: 10px; height: 10px; margin: -5px;
+  border-radius: 50%; background: var(--red); opacity: .35;
+  pointer-events: none; z-index: 31; left: 0; top: 0;
+}
+.sheet::after {
+  content: ""; position: absolute; top: 0; right: 0;
+  border-style: solid; border-width: 0 34px 34px 0;
+  border-color: transparent var(--desk) var(--rule) transparent;
+  transition: border-width .25s;
+}
+.sheet:hover::after { border-width: 0 46px 46px 0; }
+.btn { transition: transform .15s, box-shadow .15s; }
+.btn:not(.ghost):not(:disabled):hover { transform: translateY(-2px); box-shadow: 3px 4px 0 var(--ink); }
+.btn:not(.ghost):not(:disabled):active { transform: translateY(1px); box-shadow: none; }
+.about-link { align-self: center; font-weight: 700; color: var(--ink); text-underline-offset: 4px; }
+.mode-badge {
+  display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--rule);
+  border-radius: 99px; padding: 5px 10px; color: var(--soft); font-size: .82rem;
+  white-space: nowrap;
+}
+.mode-badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+.msg[data-source="demo"]::after, .msg[data-source="offline"]::after {
+  content: "Demo sample"; display: block; margin-top: 5px; color: var(--soft);
+  font: 700 .72rem var(--body); letter-spacing: .02em;
+}
+.msg[data-source="ai"]::after { content: "AI response"; display: block; margin-top: 5px; color: var(--soft); font: 700 .72rem var(--body); }
+
+/* Small companion page */
+.about { max-width: 860px; margin: 0 auto; }
+.about section {
+  min-height: 48vh; display: flex; flex-direction: column; justify-content: center;
+  border-bottom: 2px solid var(--rule); padding: 36px 0;
+}
+.about p, .about li { font-size: 1.15rem; max-width: 58ch; }
+.about .row { margin-top: 20px; }
+.about a { color: var(--blue); }
+
+@media (hover: none) { .pen-cursor { display: none; } }
+@media (max-width: 700px) {
+  .top-actions { flex-wrap: wrap; justify-content: flex-end; }
+  .mode-badge { order: -1; }
+  .about section { min-height: auto; padding: 48px 0; }
+  .sheet::after { border-width: 0 22px 22px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .progress-pen, .pen-cursor { display: none !important; }
+}

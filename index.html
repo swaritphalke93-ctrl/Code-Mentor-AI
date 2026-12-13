@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeMentor AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=JetBrains+Mono:wght@400;600&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#sheet">Skip to content</a>
+
+  <header class="top">
+    <a class="brand" href="#desk">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path class="ring" d="M31 9C24 2 8 4 5 17s7 21 18 19 16-14 10-24"/><path class="tick" d="M12 21l7 7L36 6"/></svg>
+      <span>CodeMentor AI</span>
+    </a>
+    <div class="top-actions">
+      <button class="btn ghost" id="paletteBtn" type="button">Jump to <kbd>Ctrl K</kbd></button>
+      <button class="btn ghost" id="themeBtn" type="button" aria-pressed="false">Night mode</button>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Tools">
+    <a href="#desk" data-view="desk">Desk</a>
+    <a href="#detective" data-view="detective">Error Detective</a>
+    <a href="#explain" data-view="explain">Explainer</a>
+    <a href="#mentor" data-view="mentor">Mentor</a>
+    <a href="#practice" data-view="practice">Practice</a>
+    <a href="#progress" data-view="progress">My Progress</a>
+  </nav>
+
+  <main class="sheet" id="sheet" tabindex="-1">
+
+    <!-- DESK -->
+    <section class="view" id="view-desk">
+      <div class="hero">
+        <div>
+          <h1>Every mistake gets a note in the margin.</h1>
+          <p class="lead">Paste C, Python or Java. See which line went wrong, why, and what to write instead.</p>
+          <div class="row">
+            <a class="btn primary" href="#detective">Check my code</a>
+            <a class="btn" href="#practice">Practise questions</a>
+          </div>
+        </div>
+        <figure class="specimen" aria-label="Example of marked Python code">
+          <div class="spec-line"><i>1</i><code>marks = 72</code><span></span></div>
+          <div class="spec-line bad"><i>2</i><code>if marks = 40</code><span class="note">use == to compare, and end with :</span></div>
+          <div class="spec-line"><i>3</i><code>    print("Pass")</code><span></span></div>
+          <figcaption><code>if marks == 40:</code></figcaption>
+        </figure>
+      </div>
+
+      <h2>Where are you stuck?</h2>
+      <ul class="stuck">
+        <li><a href="#detective"><b>My code shows an error</b><span>Error Detective marks the line and suggests a fix.</span></a></li>
+        <li><a href="#explain"><b>I don't understand this code</b><span>Explainer reads it to you line by line.</span></a></li>
+        <li><a href="#mentor"><b>I have a question</b><span>Ask the Mentor in your own words.</span></a></li>
+        <li><a href="#practice"><b>I want to test myself</b><span>Short questions with instant feedback.</span></a></li>
+      </ul>
+      <p class="today" id="deskSummary"></p>
+    </section>
+
+    <!-- DETECTIVE -->
+    <section class="view" id="view-detective" hidden>
+      <div class="view-head">
+        <h1>Error Detective</h1>
+        <div class="langs" data-group="detective" role="group" aria-label="Language"></div>
+      </div>
+      <div class="split">
+        <div>
+          <div class="editor"><pre class="gutter" aria-hidden="true">1</pre><textarea id="detCode" spellcheck="false" wrap="off" aria-label="Your code" placeholder="Paste or type your code here"></textarea></div>
+          <div class="row">
+            <button class="btn primary" id="analyzeBtn" type="button">Mark my code</button>
+            <button class="btn" id="runBtn" type="button">Simulate output</button>
+            <button class="btn ghost" id="sampleBtn" type="button">Load a buggy example</button>
+          </div>
+          <p class="fine">Checks common beginner mistakes using fixed rules. It is not a compiler, so a clean result does not guarantee the program runs.</p>
+        </div>
+        <aside class="grade" id="grade" aria-live="polite">
+          <p class="empty">Your score appears here after marking.</p>
+        </aside>
+      </div>
+
+      <div id="results" hidden>
+        <div class="subtabs" role="group" aria-label="Result view">
+          <button type="button" data-pane="marked" aria-pressed="true">Marked copy</button>
+          <button type="button" data-pane="compare" aria-pressed="false">Compare</button>
+        </div>
+        <div id="pane-marked" class="paper"></div>
+        <div id="pane-compare" class="compare" hidden></div>
+        <div class="row">
+          <button class="btn" id="applyBtn" type="button">Use corrected code</button>
+          <button class="btn ghost" id="reportBtn" type="button">Download report</button>
+        </div>
+      </div>
+
+      <h2>Output simulator</h2>
+      <pre class="terminal" id="terminal" aria-live="polite">Press "Simulate output". Only simple print statements are supported.</pre>
+
+      <div class="view-head">
+        <h2>Execution history</h2>
+        <div class="row tight">
+          <input type="search" id="historySearch" placeholder="Search code, output or language" aria-label="Search execution history">
+          <button class="btn ghost danger" id="clearBtn" type="button">Clear history</button>
+        </div>
+      </div>
+      <ul class="history" id="history"></ul>
+    </section>
+
+    <!-- EXPLAINER -->
+    <section class="view" id="view-explain" hidden>
+      <div class="view-head">
+        <h1>Code Explainer</h1>
+        <div class="langs" data-group="explain" role="group" aria-label="Language"></div>
+      </div>
+      <div class="editor"><pre class="gutter" aria-hidden="true">1</pre><textarea id="expCode" spellcheck="false" wrap="off" aria-label="Code to explain" placeholder="Paste code you want explained"></textarea></div>
+      <div class="row">
+        <button class="btn primary" id="explainBtn" type="button">Explain line by line</button>
+        <button class="btn ghost" id="expSampleBtn" type="button">Load an example</button>
+      </div>
+      <div class="paper" id="explanation" hidden></div>
+    </section>
+
+    <!-- MENTOR -->
+    <section class="view" id="view-mentor" hidden>
+      <div class="view-head">
+        <h1>Coding Mentor</h1>
+        <div class="langs" data-group="mentor" role="group" aria-label="Language"></div>
+      </div>
+      <div class="chat" id="chat" aria-live="polite"></div>
+      <div class="chips" id="chips"></div>
+      <form class="ask" id="askForm">
+        <textarea id="question" rows="2" placeholder="Ask a programming question" aria-label="Your question" required></textarea>
+        <button class="btn primary" type="submit">Ask mentor</button>
+      </form>
+      <p class="fine">Answers come from your Flask server. The current prototype is not yet connected to an AI model.</p>
+    </section>
+
+    <!-- PRACTICE -->
+    <section class="view" id="view-practice" hidden>
+      <div class="view-head">
+        <h1>Practice Zone</h1>
+        <div class="langs" data-group="practice" role="group" aria-label="Language"></div>
+      </div>
+      <div class="quiz" id="quiz"></div>
+    </section>
+
+    <!-- PROGRESS -->
+    <section class="view" id="view-progress" hidden>
+      <div class="view-head">
+        <h1>My Progress</h1>
+        <button class="btn ghost danger" id="resetBtn" type="button">Reset progress</button>
+      </div>
+      <div id="progressBody"></div>
+    </section>
+  </main>
+
+  <dialog id="palette" aria-label="Jump to a tool">
+    <input id="paletteInput" type="text" placeholder="Type a tool name" autocomplete="off" aria-label="Tool name">
+    <ul id="paletteList"></ul>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
