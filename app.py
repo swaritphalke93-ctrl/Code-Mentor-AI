@@ -161,6 +161,10 @@ def get_user_id() -> str | None:
 
 
 @app.get("/")
+def home():
+    return send_from_directory(BASE_DIR, "index.html")
+
+
 @app.get("/demo")
 def demo_home():
     return send_from_directory(BASE_DIR, "demo.html")
@@ -200,6 +204,23 @@ def mentor():
     fallback = offline_answer(question, data["language"])
     answer, source = answer_or_demo(data["language"], "Answer the student's programming question and offer a useful next step.", question, fallback)
     _stats["mentor"] += 1
+    return jsonify(answer=answer, source=source)
+
+
+@app.post("/api/copilot")
+def copilot():
+    data, error = request_data()
+    if error:
+        return error
+    question, error = validate_text(data.get("question"), "Question", MAX_QUESTION)
+    if error:
+        return error
+    if response := limited_response():
+        return response
+    code = data.get("code", "")
+    prompt = question if not isinstance(code, str) or not code.strip() else f"Student's current code:\n{code[:MAX_CODE]}\n\nQuestion: {question}"
+    fallback = offline_answer(question, data["language"])
+    answer, source = answer_or_demo(data["language"], "You are an inline Copilot. Give a short, clear, beginner-friendly answer.", prompt, fallback)
     return jsonify(answer=answer, source=source)
 
 
